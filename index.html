@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Masala &amp; Vine — Order &amp; Pay</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <div class="brand">
+      <div class="brand-mark">MV</div>
+      <div>
+        <div class="brand-name">Masala &amp; Vine</div>
+        <div class="brand-tag">Desi · Italian · Fast Food</div>
+      </div>
+    </div>
+    <div style="display:flex; align-items:center; gap:12px;">
+      <div class="table-pill"><span class="dot"></span>Table 12 · Scan &amp; Order</div>
+      <button class="cart-btn" onclick="openCart()">
+        🛒 Cart <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div>
+    <div class="eyebrow">Scan, Order, Pay — No App Needed</div>
+    <h1 class="headline">Your table is the <em>menu</em>, and the bill.</h1>
+    <p class="sub">Scan the code at your table to browse everything we cook — from tandoori classics to wood-fired Italian and late-night fast food — then pay instantly the same way, right from your phone.</p>
+    <div class="hero-ctas">
+      <button class="btn-primary" onclick="scrollToMenu()">Browse the Menu ↓</button>
+      <button class="btn-ghost" onclick="openCart()">View Cart</button>
+    </div>
+  </div>
+  <div class="hero-card">
+    <div class="hero-card-label">Pay Your Table</div>
+    <div class="hero-qr-wrap" id="heroQR"></div>
+    <div class="hero-card-text">Add dishes below, then hit <b>checkout</b> — we'll generate a live QR code with your exact total. One scan, any banking or wallet app, done.</div>
+  </div>
+</section>
+
+<nav class="cat-nav">
+  <div class="cat-nav-inner" id="catNav"></div>
+</nav>
+
+<main id="menu"></main>
+
+<footer>
+  <div class="fname">Masala &amp; Vine</div>
+  Open daily 12pm – 1am &nbsp;·&nbsp; Scan the table code to start a new order anytime
+</footer>
+
+<!-- Cart Drawer -->
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+<div class="drawer" id="drawer">
+  <div class="drawer-head">
+    <h2>Your Order</h2>
+    <button class="close-btn" onclick="closeCart()">✕</button>
+  </div>
+  <div class="drawer-items" id="drawerItems"></div>
+  <div class="drawer-foot" id="drawerFoot">
+    <div class="row-line"><span>Subtotal</span><span id="subtotal">Rs 0</span></div>
+    <div class="row-line"><span>Service (5%)</span><span id="service">Rs 0</span></div>
+    <div class="row-line total"><span>Total</span><span id="total">Rs 0</span></div>
+    <button class="checkout-btn" id="checkoutBtn" onclick="openPayment()" disabled>Pay with QR Code</button>
+  </div>
+</div>
+
+<!-- Payment Modal -->
+<div class="modal-overlay" id="payOverlay">
+  <div class="modal" id="payModal">
+    <button class="modal-close" onclick="closePayment()">✕</button>
+    <div id="payContent"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
